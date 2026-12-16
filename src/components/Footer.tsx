@@ -13,7 +13,7 @@ export function Footer({ label }: { label: string }) {
   }, [])
 
   return (
-    <footer className="max-w-[1060px] mx-auto px-7 max-[600px]:px-[18px] mt-6 flex justify-between gap-4 py-8 border-t border-line text-xs text-muted max-[500px]:block">
+    <footer className="max-w-[1040px] mx-auto px-7 max-[600px]:px-[18px] mt-6 flex justify-between gap-4 py-8 border-t border-hair text-xs text-sub font-mono max-[500px]:block">
       <span ref={yearRef} suppressHydrationWarning>© {currentYear} Gangwook Lee</span>
       <span className="max-[500px]:block max-[500px]:mt-2">{label}</span>
     </footer>

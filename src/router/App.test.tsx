@@ -61,7 +61,7 @@ describe('portfolio routes', () => {
     expect(within(navigation).getAllByRole('link')).toHaveLength(2)
     expect(within(navigation).getByRole('link', { name: 'Project' })).toHaveAttribute('href', '../')
     expect(within(navigation).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '../../#contact')
-    expect(screen.getByRole('link', { name: /Project Archive/ })).toHaveAttribute('href', '../')
+    expect(screen.getByRole('link', { name: /Project Archive/i })).toHaveAttribute('href', '../')
     expect(document.title).toBe('AI 에이전트 문서 관리 — 이강욱')
   })
 
@@ -72,7 +72,7 @@ describe('portfolio routes', () => {
 
   it('shows the verified project count and available technology groups', () => {
     render(<MemoryRouter initialEntries={['/']}><App /></MemoryRouter>)
-    expect(screen.getByRole('link', { name: new RegExp(`프로젝트 전체보기 \\(${overview.archive.length}\\)`) })).toHaveAttribute('href', './projects/')
+    expect(screen.getByRole('link', { name: new RegExp(`ALL \\(${overview.archive.length}\\)`) })).toHaveAttribute('href', './projects/')
     expect(screen.getByRole('heading', { name: 'Frontend' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Backend' })).toBeInTheDocument()
     expect(screen.getByText('React Native')).toBeInTheDocument()

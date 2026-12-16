@@ -1,125 +1,142 @@
 import { overview } from '../data/overview'
+import { about } from '../data/about'
 
-const cardTint = [
-  { wrap: 'bg-sagewash border-sage/35', badge: 'bg-sage text-sageink', chip: 'bg-sage text-sageink' },
-  { wrap: 'bg-skywash border-sky/35', badge: 'bg-sky text-skyink', chip: 'bg-sky text-skyink' },
-  { wrap: 'bg-peachwash border-peach/35', badge: 'bg-peach text-peachink', chip: 'bg-peach text-peachink' },
-  { wrap: 'bg-card border-line', badge: 'bg-butter text-butterink', chip: 'bg-butter text-butterink' },
-]
-
-const skillTint = [
-  { bar: 'border-t-sage', chip: 'bg-sagewash text-sageink' },
-  { bar: 'border-t-sky', chip: 'bg-skywash text-skyink' },
-  { bar: 'border-t-peach', chip: 'bg-peachwash text-peachink' },
-]
-
-const stepTint = [
-  { wrap: 'bg-sagewash border-sage/35', ghost: 'text-sage/40' },
-  { wrap: 'bg-skywash border-sky/35', ghost: 'text-sky/40' },
-  { wrap: 'bg-peachwash border-peach/35', ghost: 'text-peach/45' },
-]
+function SectionLabel({ index, children }: { index: string; children: string }) {
+  return (
+    <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-sub">
+      <span className="text-accent">{index}</span>
+      <span className="uppercase">{children}</span>
+      <span aria-hidden="true" className="h-px flex-1 bg-hair" />
+    </div>
+  )
+}
 
 export function HomePage() {
   return (
-    <main id="main" className="max-w-[1060px] mx-auto px-7 max-[600px]:px-[18px]">
-      <header id="top" className="relative pt-12 pb-[70px]">
-        <div aria-hidden="true" className="absolute right-[-10px] top-6 w-28 h-28 rounded-[32px] bg-peach/40 float max-[700px]:hidden" />
-        <div aria-hidden="true" className="absolute right-24 top-40 w-16 h-16 rounded-full bg-sky/50 float [animation-delay:-2s] max-[700px]:hidden" />
-        <div className="relative">
-          <span className="reveal [animation-delay:40ms] inline-flex items-center gap-2 text-[13px] font-bold bg-peachwash text-peachink px-3.5 py-1.5 rounded-full border border-peach/40">
-            <span className="w-1.5 h-1.5 rounded-full bg-peach" />{overview.hero.eyebrow}
-          </span>
-          <h1 className="reveal [animation-delay:120ms] font-disp font-extrabold text-[clamp(42px,7.6vw,90px)] leading-[1.04] tracking-[-.03em] mt-6">
-            프론트엔드 개발자<br /><span className="hl-marker">이강욱</span>입니다.
-          </h1>
-          <p className="reveal [animation-delay:200ms] mt-7 max-w-[52ch] text-[15.5px] leading-[1.75] text-muted">{overview.hero.intro}</p>
-          <div className="reveal [animation-delay:280ms] flex gap-3 mt-9 flex-wrap">
-            <a href="#work" className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-[15px] font-bold bg-ink text-cream shadow-[0_16px_30px_-12px_rgba(43,70,53,.6)] transition hover:bg-sageink hover:-translate-y-0.5">
-              프로젝트 보기 <span aria-hidden="true" className="transition group-hover:translate-x-0.5">↘</span>
-            </a>
-            <a href="https://github.com/mae-neung" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-[15px] font-bold bg-sage text-sageink shadow-[0_16px_30px_-14px_rgba(43,70,53,.5)] transition hover:bg-sageink hover:text-cream hover:-translate-y-0.5">
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+    <main id="main" className="max-w-[1040px] mx-auto px-7 max-[600px]:px-[18px]">
+      {/* Hero */}
+      <header id="top" className="pt-16 pb-14 max-[600px]:pt-10">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-sub uppercase">
+          <span>Frontend Engineer</span>
+          <span aria-hidden="true" className="text-hair">/</span>
+          <span>2021 — Now</span>
+          <span aria-hidden="true" className="text-hair">/</span>
+          <span>Seoul, KR</span>
+        </div>
+        <h1 className="font-disp font-extrabold text-[clamp(44px,8vw,86px)] leading-[1.02] tracking-[-.035em] mt-6">
+          프론트엔드 개발자<br />이강욱입니다.
+        </h1>
+        <p className="mt-7 max-w-[54ch] text-[15.5px] leading-[1.8] text-sub">{overview.hero.intro}</p>
+        <div className="flex flex-wrap gap-2.5 mt-9">
+          <a href="./projects/" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-bold bg-coal text-paper transition hover:bg-accent">
+            프로젝트 보기 <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://github.com/mae-neung" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-bold border border-hair text-coal transition hover:border-coal">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href={overview.contact.link.href} className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] text-sm font-bold border border-hair text-coal transition hover:border-coal">
+            이메일 <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </header>
 
-      <section className="py-12">
-        <span className="font-disp font-bold text-sm text-skyink bg-sky/30 inline-block px-3 py-1 rounded-full">Skills</span>
-        <h2 className="font-disp font-extrabold text-[clamp(26px,3.6vw,40px)] tracking-[-.02em] mt-3 mb-[26px]">기술</h2>
-        <div className="grid grid-cols-3 gap-4 max-[720px]:grid-cols-1">
-          {overview.skills.groups.map((group, index) => {
-            const tint = skillTint[index % skillTint.length]
-            return (
-              <div key={group.heading} className={`bg-card border border-line rounded-[22px] p-[22px] border-t-4 ${tint.bar}`}>
-                <h3 className="font-disp font-bold text-[15px] mb-3.5">{group.heading}</h3>
-                <div className="flex flex-wrap gap-2 text-[13px] font-semibold">
-                  {group.items.map((item) => <span key={item} className={`rounded-full px-3 py-1 ${tint.chip}`}>{item}</span>)}
-                </div>
+      {/* 자기소개서 */}
+      <section id="about" className="py-14 border-t border-hair">
+        <SectionLabel index="01">About · 자기소개서</SectionLabel>
+        <div className="flex flex-wrap items-end justify-between gap-4 mt-5">
+          <h2 className="font-disp font-extrabold text-[clamp(26px,3.6vw,40px)] tracking-[-.02em] max-w-[22ch]">{about.intro}</h2>
+          <span className="font-mono text-[11px] text-sub px-2.5 py-1 rounded-[4px] border border-hair whitespace-nowrap">최신 업데이트 {about.updated}</span>
+        </div>
+        <div className="mt-9 border border-hair rounded-[6px] overflow-hidden bg-panel">
+          {about.qa.map((item, index) => (
+            <details key={item.label} open={index === 0} className="group border-hair [&:not(:first-child)]:border-t">
+              <summary className="flex cursor-pointer list-none items-center gap-4 px-6 py-5 max-[600px]:px-5 transition hover:bg-faint [&::-webkit-details-marker]:hidden">
+                <span className="font-mono text-xs text-accent">{item.label}</span>
+                <span className="font-disp font-bold text-[clamp(16px,2.4vw,20px)] flex-1 break-keep">{item.question}</span>
+                <span aria-hidden="true" className="shrink-0 text-xl text-sub leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <div className="px-6 pb-7 max-[600px]:px-5 border-t border-hair pt-5">
+                {item.answer.map((paragraph) => (
+                  <p key={paragraph} className="max-w-[72ch] mb-3.5 last:mb-0 text-[14.5px] leading-[1.85] text-sub">{paragraph}</p>
+                ))}
               </div>
-            )
-          })}
+            </details>
+          ))}
         </div>
       </section>
 
-      <section id="work" className="py-12">
-        <div className="mb-7">
-          <span className="font-disp font-bold text-sm text-sageink bg-sage/30 inline-block px-3 py-1 rounded-full">Work</span>
-          <h2 className="font-disp font-extrabold text-[clamp(26px,3.6vw,40px)] tracking-[-.02em] mt-3">대표 프로젝트</h2>
+      {/* Skills */}
+      <section className="py-14 border-t border-hair">
+        <SectionLabel index="02">Stack · 기술</SectionLabel>
+        <div className="grid grid-cols-3 gap-0 mt-7 border border-hair rounded-[6px] overflow-hidden bg-panel max-[720px]:grid-cols-1">
+          {overview.skills.groups.map((group) => (
+            <div key={group.heading} className="p-6 border-hair [&:not(:first-child)]:border-l max-[720px]:[&:not(:first-child)]:border-l-0 max-[720px]:[&:not(:first-child)]:border-t">
+              <h3 className="font-mono text-[11px] tracking-[0.1em] uppercase text-sub mb-4">{group.heading}</h3>
+              <div className="flex flex-wrap gap-2 text-[13px] font-semibold">
+                {group.items.map((item) => <span key={item} className="rounded-[4px] px-2.5 py-1 border border-hair bg-paper">{item}</span>)}
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="grid grid-cols-2 gap-4 max-[720px]:grid-cols-1">
-          {overview.work.featured.map((project, index) => {
-            const tint = cardTint[index % cardTint.length]
-            return (
-              <a key={project.index} href={project.href} aria-label={project.linkLabel} className={`group rounded-[26px] border p-7 transition hover:-translate-y-1.5 ${tint.wrap}`}>
-                <div className="flex justify-between items-center">
-                  <span className={`font-disp font-extrabold w-10 h-10 grid place-items-center rounded-[14px] text-[15px] ${tint.badge}`}>{project.index}</span>
-                  <span className="text-xs text-muted tracking-[.05em]">{project.meta.join(' · ')}</span>
-                </div>
-                <h3 className="font-disp font-bold text-[22px] mt-4 mb-2 break-keep">{project.heading}</h3>
-                <p className="text-sm text-muted">{project.summary}</p>
-                {project.proof ? <div className={`inline-block mt-4 text-xs font-bold px-3 py-1.5 rounded-full ${tint.chip}`}>{project.proof}</div> : null}
-              </a>
-            )
-          })}
-        </div>
-        <div className="mt-7">
-          <a href="./projects/" className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-ink text-cream transition hover:bg-sageink hover:-translate-y-0.5">
-            프로젝트 전체보기 <span className="opacity-70">({overview.archive.length})</span> <span aria-hidden="true" className="transition group-hover:translate-x-0.5">→</span>
+      </section>
+
+      {/* Selected Work */}
+      <section id="work" className="py-14 border-t border-hair">
+        <div className="flex items-end justify-between gap-4">
+          <div className="flex-1">
+            <SectionLabel index="03">Selected Work · 대표 프로젝트</SectionLabel>
+            <h2 className="font-disp font-extrabold text-[clamp(26px,3.6vw,40px)] tracking-[-.02em] mt-4">대표 프로젝트</h2>
+          </div>
+          <a href="./projects/" className="shrink-0 font-mono text-[11px] tracking-[0.08em] text-sub border-b border-hair pb-0.5 transition hover:text-accent hover:border-accent">
+            ALL ({overview.archive.length}) →
           </a>
         </div>
-      </section>
-
-      <section className="py-12">
-        <span className="font-disp font-bold text-sm text-peachink bg-peach/30 inline-block px-3 py-1 rounded-full">Process</span>
-        <h2 className="font-disp font-extrabold text-[clamp(26px,3.6vw,40px)] tracking-[-.02em] mt-3 mb-[26px]">작업 방식</h2>
-        <div className="grid grid-cols-3 gap-4 max-[720px]:grid-cols-1">
-          {overview.approach.steps.map((step, index) => {
-            const tint = stepTint[index % stepTint.length]
-            return (
-              <div key={step.number} className={`relative overflow-hidden rounded-[22px] border p-6 ${tint.wrap}`}>
-                <div aria-hidden="true" className={`absolute -right-3 -top-4 font-disp font-extrabold text-[80px] leading-none select-none ${tint.ghost}`}>{step.number}</div>
-                <h3 className="font-disp font-bold text-lg mb-2 relative">{step.heading}</h3>
-                <p className="text-sm text-muted relative">{step.text}</p>
+        <div className="grid grid-cols-2 gap-0 mt-7 border-l border-t border-hair rounded-[6px] overflow-hidden bg-panel max-[720px]:grid-cols-1">
+          {overview.work.featured.map((project) => (
+            <a key={project.index} href={project.href} aria-label={project.linkLabel} className="group relative block p-7 border-r border-b border-hair transition hover:bg-faint">
+              <div className="flex justify-between items-center font-mono text-[11px] text-sub">
+                <span className="text-accent">{project.index}</span>
+                <span className="tracking-[0.04em]">{project.meta.join(' · ')}</span>
               </div>
-            )
-          })}
+              <h3 className="font-disp font-bold text-[21px] mt-4 mb-2 break-keep transition group-hover:text-accent">{project.heading}</h3>
+              <p className="text-sm text-sub leading-[1.7]">{project.summary}</p>
+              {project.proof ? <div className="inline-block mt-4 font-mono text-[11px] px-2.5 py-1 rounded-[4px] border border-hair text-coal">{project.proof}</div> : null}
+              <span aria-hidden="true" className="absolute right-6 bottom-6 text-sub opacity-0 transition group-hover:opacity-100 group-hover:text-accent">→</span>
+            </a>
+          ))}
         </div>
       </section>
 
-      <section id="contact" className="py-10">
-        <div className="relative overflow-hidden rounded-[32px] border border-sage/50 p-10 max-[600px]:p-7 bg-gradient-to-br from-sagewash to-sage/60">
-          <div aria-hidden="true" className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-peach/35 float" />
-          <div aria-hidden="true" className="absolute right-24 bottom-[-30px] w-24 h-24 rounded-full bg-sky/40 float [animation-delay:-3s]" />
-          <div className="relative max-w-[560px]">
-            <div className="w-12 h-12 grid place-items-center bg-ink text-cream rounded-2xl font-disp font-extrabold text-lg">GW</div>
-            <p className="mt-5 font-disp font-bold text-[clamp(22px,3.2vw,30px)] text-sageink tracking-[-.02em]">{overview.contact.heading}</p>
-            <a href={overview.contact.link.href} className="group inline-flex items-center gap-3 mt-6 bg-ink text-cream rounded-full pl-6 pr-3 py-3 font-bold text-[15px] transition hover:bg-sageink">
-              {overview.contact.link.label}
-              <span aria-hidden="true" className="w-8 h-8 grid place-items-center bg-cream text-ink rounded-full transition group-hover:translate-x-0.5">→</span>
-            </a>
-            <p className="mt-4 text-sm text-sageink">또는 <a href="https://github.com/mae-neung" target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-sage decoration-2 underline-offset-2">GitHub</a>에서 코드도 볼 수 있어요.</p>
-          </div>
+      {/* Approach */}
+      <section className="py-14 border-t border-hair">
+        <SectionLabel index="04">Approach · 작업 방식</SectionLabel>
+        <div className="grid grid-cols-3 gap-5 mt-7 max-[720px]:grid-cols-1">
+          {overview.approach.steps.map((step) => (
+            <div key={step.number} className="border border-hair rounded-[6px] p-6 bg-panel">
+              <div className="font-mono text-[13px] text-accent mb-4">{step.number}</div>
+              <h3 className="font-disp font-bold text-lg mb-2 break-keep">{step.heading}</h3>
+              <p className="text-sm text-sub leading-[1.7]">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-14 border-t border-hair">
+        <SectionLabel index="05">Contact</SectionLabel>
+        <div className="flex flex-wrap items-center gap-3 mt-7">
+          <a href={overview.contact.link.href} className="inline-flex items-center gap-3 h-[50px] px-5 rounded-[4px] bg-coal text-paper font-bold text-[15px] transition hover:bg-accent">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            {overview.contact.link.label}
+          </a>
+          <a href="https://github.com/mae-neung" target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 탭에서 열기)" className="inline-grid place-items-center w-[50px] h-[50px] rounded-[4px] border border-hair text-coal transition hover:border-coal hover:text-accent">
+            <svg viewBox="0 0 16 16" width="21" height="21" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+          </a>
         </div>
       </section>
     </main>
