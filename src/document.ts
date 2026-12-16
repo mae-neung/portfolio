@@ -18,7 +18,7 @@ export function renderDocument({ title, description, entryScript, styles = [], m
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="${escapeAttribute(description)}" />
-    <meta name="theme-color" content="#F4F0E6" />
+    <meta name="theme-color" content="#FBFAF7" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard.min.css" />

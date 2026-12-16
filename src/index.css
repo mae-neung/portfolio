@@ -7,31 +7,16 @@
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    color: #262420;
-    background: #F4F0E6;
+    color: #17181B;
+    background: #FBFAF7;
     font-family: 'Pretendard', system-ui, sans-serif;
     line-height: 1.7;
     letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -2;
-    background:
-      radial-gradient(40vw 34vw at 88% -4%, rgba(143, 180, 155, 0.38), transparent 62%),
-      radial-gradient(38vw 32vw at -6% 20%, rgba(239, 174, 146, 0.30), transparent 60%),
-      radial-gradient(44vw 38vw at 50% 118%, rgba(163, 194, 223, 0.30), transparent 60%),
-      #F4F0E6;
-  }
-  body::after {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
-    background-image: radial-gradient(rgba(38, 36, 32, 0.06) 1px, transparent 1.4px);
-    background-size: 22px 22px;
-    -webkit-mask-image: linear-gradient(#000, transparent 70%);
-    mask-image: linear-gradient(#000, transparent 70%);
-  }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 3px solid #8FB49B; outline-offset: 3px; }
+  :focus-visible { outline: 2px solid #1E40AF; outline-offset: 2px; }
 }
 
 @layer components {
@@ -51,11 +36,13 @@
 @layer utilities {
   .reveal { opacity: 0; transform: translateY(18px); animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
   .float { animation: floaty 6s ease-in-out infinite; }
+  .deckin { animation: deckin 0.26s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 
 @keyframes rise { to { opacity: 1; transform: none; } }
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes deckin { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .float { animation: none; opacity: 1; transform: none; }
+  .reveal, .float, .deckin { animation: none; opacity: 1; transform: none; }
 }
